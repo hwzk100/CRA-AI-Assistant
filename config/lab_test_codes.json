@@ -1,0 +1,1250 @@
+{
+  "_说明": "化验项目码表：把各家医院/英文缩写不同的写法归一到标准码，供多源比对按码分组。code 参考CDISC LBTESTCD（非严格合规，项目内一致即可）。aliases 命中即归一；都不中则 test_code_std 留空，预览区『化验单·未映射项目』可见，往这里加别名后跑 scripts/normalizeLabCodes.ts 重算。unit 仅作比对层换算参考。",
+  "items": [
+    {
+      "code": "ALT",
+      "name": "丙氨酸氨基转移酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "谷丙转氨酶",
+        "丙氨酸转氨酶",
+        "丙氨酸氨基转移酶",
+        "谷丙转氨酶(ALT)",
+        "ALT",
+        "GPT",
+        "SGPT"
+      ]
+    },
+    {
+      "code": "AST",
+      "name": "天冬氨酸氨基转移酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "谷草转氨酶",
+        "天冬氨酸转氨酶",
+        "天冬氨酸氨基转移酶",
+        "谷草转氨酶(AST)",
+        "AST",
+        "GOT",
+        "SGOT"
+      ]
+    },
+    {
+      "code": "ALB",
+      "name": "白蛋白",
+      "group": "肝功能",
+      "unit": "g/L",
+      "aliases": [
+        "白蛋白",
+        "白蛋白(ALB)",
+        "ALB",
+        "血清白蛋白"
+      ]
+    },
+    {
+      "code": "TP",
+      "name": "总蛋白",
+      "group": "肝功能",
+      "unit": "g/L",
+      "aliases": [
+        "总蛋白",
+        "总蛋白(TP)",
+        "TP",
+        "血清总蛋白"
+      ]
+    },
+    {
+      "code": "GLOB",
+      "name": "球蛋白",
+      "group": "肝功能",
+      "unit": "g/L",
+      "aliases": [
+        "球蛋白",
+        "GLOB"
+      ]
+    },
+    {
+      "code": "ALP",
+      "name": "碱性磷酸酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "碱性磷酸酶",
+        "碱性磷酸酶(ALP)",
+        "ALP",
+        "AKP"
+      ]
+    },
+    {
+      "code": "GGT",
+      "name": "γ-谷氨酰转移酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "γ-谷氨酰转移酶",
+        "γ-谷氨酰转肽酶",
+        "谷氨酰转肽酶",
+        "r-谷氨酰转肽酶",
+        "GGT",
+        "γ-GT",
+        "r-GT"
+      ]
+    },
+    {
+      "code": "LDH",
+      "name": "乳酸脱氢酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "乳酸脱氢酶",
+        "乳酸脱氢酶(LDH)",
+        "LDH",
+        "LD"
+      ]
+    },
+    {
+      "code": "TBIL",
+      "name": "总胆红素",
+      "group": "肝功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "总胆红素",
+        "总胆红素(TBIL)",
+        "TBIL",
+        "TB",
+        "T-BIL"
+      ]
+    },
+    {
+      "code": "DBIL",
+      "name": "直接胆红素",
+      "group": "肝功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "直接胆红素",
+        "直接胆红素(DBIL)",
+        "DBIL",
+        "DB",
+        "D-BIL"
+      ]
+    },
+    {
+      "code": "IBIL",
+      "name": "间接胆红素",
+      "group": "肝功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "间接胆红素",
+        "间接胆红素(IBIL)",
+        "IBIL",
+        "IB",
+        "I-BIL"
+      ]
+    },
+    {
+      "code": "TBA",
+      "name": "总胆汁酸",
+      "group": "肝功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "总胆汁酸",
+        "总胆汁酸(TBA)",
+        "TBA"
+      ]
+    },
+    {
+      "code": "CHE",
+      "name": "胆碱酯酶",
+      "group": "肝功能",
+      "unit": "U/L",
+      "aliases": [
+        "胆碱酯酶",
+        "胆碱酯酶(CHE)",
+        "CHE",
+        "ChE"
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "前白蛋白",
+      "group": "肝功能",
+      "unit": "mg/L",
+      "aliases": [
+        "前白蛋白",
+        "前白蛋白(PA)",
+        "PA",
+        "PAB"
+      ]
+    },
+    {
+      "code": "UREA",
+      "name": "尿素",
+      "group": "肾功能",
+      "unit": "mmol/L",
+      "aliases": [
+        "尿素",
+        "尿素(UREA)",
+        "尿素氮",
+        "血尿素氮",
+        "UREA",
+        "BUN",
+        "Urea"
+      ]
+    },
+    {
+      "code": "CREA",
+      "name": "肌酐",
+      "group": "肾功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "肌酐",
+        "肌酐(CREA)",
+        "血肌酐",
+        "CREA",
+        "Cr",
+        "CRE",
+        "SCr"
+      ]
+    },
+    {
+      "code": "UA",
+      "name": "尿酸",
+      "group": "肾功能",
+      "unit": "µmol/L",
+      "aliases": [
+        "尿酸",
+        "尿酸(UA)",
+        "UA",
+        "URIC"
+      ]
+    },
+    {
+      "code": "CYSC",
+      "name": "胱抑素C",
+      "group": "肾功能",
+      "unit": "mg/L",
+      "aliases": [
+        "胱抑素C",
+        "胱抑素C(Cys-C)",
+        "Cys-C",
+        "CYS-C",
+        "CysC"
+      ]
+    },
+    {
+      "code": "K",
+      "name": "钾",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "钾",
+        "钾(K+)",
+        "K+",
+        "血清钾"
+      ]
+    },
+    {
+      "code": "NA",
+      "name": "钠",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "钠",
+        "钠(Na+)",
+        "Na+",
+        "血清钠"
+      ]
+    },
+    {
+      "code": "CL",
+      "name": "氯",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "氯",
+        "氯(Cl-)",
+        "Cl-",
+        "血清氯"
+      ]
+    },
+    {
+      "code": "CO2",
+      "name": "二氧化碳",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "二氧化碳",
+        "二氧化碳(CO2)",
+        "二氧化碳结合力",
+        "CO2",
+        "CO2-CP",
+        "HCO3",
+        "碳酸氢根"
+      ]
+    },
+    {
+      "code": "GAP",
+      "name": "阴离子间隙",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "阴离子间隙",
+        "阴离子间隙(GAP)",
+        "GAP",
+        "AG"
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "钙",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "钙",
+        "钙(Ca)",
+        "血钙",
+        "Ca",
+        "Ca2+"
+      ]
+    },
+    {
+      "code": "P",
+      "name": "磷",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "磷",
+        "无机磷",
+        "血磷",
+        "P",
+        "PHOS",
+        "IP"
+      ]
+    },
+    {
+      "code": "MG",
+      "name": "镁",
+      "group": "电解质",
+      "unit": "mmol/L",
+      "aliases": [
+        "镁",
+        "镁(Mg)",
+        "血镁",
+        "Mg",
+        "MG"
+      ]
+    },
+    {
+      "code": "GLU",
+      "name": "葡萄糖",
+      "group": "血糖",
+      "unit": "mmol/L",
+      "aliases": [
+        "葡萄糖",
+        "血糖",
+        "血糖(GLU)",
+        "葡萄糖(GLU)",
+        "GLU",
+        "Glu",
+        "FBG",
+        "空腹血糖"
+      ]
+    },
+    {
+      "code": "HBA1C",
+      "name": "糖化血红蛋白",
+      "group": "血糖",
+      "unit": "%",
+      "aliases": [
+        "糖化血红蛋白",
+        "糖化血红蛋白(HbA1c)",
+        "HbA1c",
+        "HBA1C",
+        "HbA1c",
+        "糖化血红蛋白Alc",
+        "GHb"
+      ]
+    },
+    {
+      "code": "INS",
+      "name": "胰岛素",
+      "group": "血糖",
+      "unit": "mIU/L",
+      "aliases": [
+        "胰岛素",
+        "胰岛素(INS)",
+        "INS",
+        "FINS",
+        "空腹胰岛素"
+      ]
+    },
+    {
+      "code": "CPH",
+      "name": "C肽",
+      "group": "血糖",
+      "unit": "ng/mL",
+      "aliases": [
+        "C肽",
+        "C-肽",
+        "C肽(C-P)",
+        "C-P",
+        "CP",
+        "FCP"
+      ]
+    },
+    {
+      "code": "CHOL",
+      "name": "总胆固醇",
+      "group": "血脂",
+      "unit": "mmol/L",
+      "aliases": [
+        "总胆固醇",
+        "胆固醇",
+        "总胆固醇(CHOL)",
+        "CHOL",
+        "TC",
+        "TCHO"
+      ]
+    },
+    {
+      "code": "TRIG",
+      "name": "甘油三酯",
+      "group": "血脂",
+      "unit": "mmol/L",
+      "aliases": [
+        "甘油三酯",
+        "甘油三酯(TRIG)",
+        "TRIG",
+        "甘油三酯(TG)"
+      ]
+    },
+    {
+      "code": "HDL",
+      "name": "高密度脂蛋白胆固醇",
+      "group": "血脂",
+      "unit": "mmol/L",
+      "aliases": [
+        "高密度脂蛋白胆固醇",
+        "高密度脂蛋白",
+        "高密度脂蛋白(HDL)",
+        "HDL",
+        "HDL-C"
+      ]
+    },
+    {
+      "code": "LDL",
+      "name": "低密度脂蛋白胆固醇",
+      "group": "血脂",
+      "unit": "mmol/L",
+      "aliases": [
+        "低密度脂蛋白胆固醇",
+        "低密度脂蛋白",
+        "低密度脂蛋白(LDL)",
+        "LDL",
+        "LDL-C"
+      ]
+    },
+    {
+      "code": "APOA",
+      "name": "载脂蛋白A1",
+      "group": "血脂",
+      "unit": "g/L",
+      "aliases": [
+        "载脂蛋白A1",
+        "载脂蛋白A-I",
+        "载脂蛋白A",
+        "ApoA1",
+        "ApoA-I",
+        "APOA"
+      ]
+    },
+    {
+      "code": "APOB",
+      "name": "载脂蛋白B",
+      "group": "血脂",
+      "unit": "g/L",
+      "aliases": [
+        "载脂蛋白B",
+        "ApoB",
+        "APOB"
+      ]
+    },
+    {
+      "code": "LPA",
+      "name": "脂蛋白(a)",
+      "group": "血脂",
+      "unit": "mg/L",
+      "aliases": [
+        "脂蛋白(a)",
+        "脂蛋白a",
+        "Lp(a)",
+        "LPA",
+        "LPA(a)"
+      ]
+    },
+    {
+      "code": "CK",
+      "name": "肌酸激酶",
+      "group": "心肌标志物",
+      "unit": "U/L",
+      "aliases": [
+        "肌酸激酶",
+        "肌酸激酶(CK)",
+        "CK",
+        "CPK"
+      ]
+    },
+    {
+      "code": "CKMB",
+      "name": "肌酸激酶同工酶",
+      "group": "心肌标志物",
+      "unit": "U/L",
+      "aliases": [
+        "肌酸激酶同工酶",
+        "肌酸激酶同工酶(CK-MB)",
+        "肌酸激酶同工酶(质量法)",
+        "CK-MB",
+        "CKMB",
+        "CK-MB(质量法)"
+      ]
+    },
+    {
+      "code": "LDH1",
+      "name": "乳酸脱氢酶同工酶1",
+      "group": "心肌标志物",
+      "unit": "U/L",
+      "aliases": [
+        "乳酸脱氢酶同工酶1",
+        "LDH1",
+        "LD-1"
+      ]
+    },
+    {
+      "code": "TNI",
+      "name": "肌钙蛋白I",
+      "group": "心肌标志物",
+      "unit": "ng/mL",
+      "aliases": [
+        "肌钙蛋白I",
+        "肌钙蛋白I(cTnI)",
+        "cTnI",
+        "TnI",
+        "TNI",
+        "hs-cTnI"
+      ]
+    },
+    {
+      "code": "TNT",
+      "name": "肌钙蛋白T",
+      "group": "心肌标志物",
+      "unit": "ng/mL",
+      "aliases": [
+        "肌钙蛋白T",
+        "cTnT",
+        "TnT",
+        "TNT",
+        "hs-cTnT"
+      ]
+    },
+    {
+      "code": "NTBNP",
+      "name": "N末端脑钠肽前体",
+      "group": "心肌标志物",
+      "unit": "pg/mL",
+      "aliases": [
+        "N末端脑钠肽前体",
+        "N端脑钠肽前体",
+        "NT-proBNP",
+        "NTproBNP",
+        "NT-BNP",
+        "BNP前体"
+      ]
+    },
+    {
+      "code": "BNP",
+      "name": "脑钠肽",
+      "group": "心肌标志物",
+      "unit": "pg/mL",
+      "aliases": [
+        "脑钠肽",
+        "脑钠肽(BNP)",
+        "BNP"
+      ]
+    },
+    {
+      "code": "CRP",
+      "name": "C反应蛋白",
+      "group": "炎症标志物",
+      "unit": "mg/L",
+      "aliases": [
+        "C反应蛋白",
+        "C-反应蛋白",
+        "C反应蛋白(CRP)",
+        "C-反应蛋白(CRP)",
+        "CRP",
+        "CRP(免疫比浊法)"
+      ]
+    },
+    {
+      "code": "HSCRP",
+      "name": "超敏C反应蛋白",
+      "group": "炎症标志物",
+      "unit": "mg/L",
+      "aliases": [
+        "超敏C反应蛋白",
+        "超敏C-反应蛋白",
+        "hs-CRP",
+        "hsCRP",
+        "HSCRP",
+        "超敏CRP"
+      ]
+    },
+    {
+      "code": "PCT",
+      "name": "降钙素原",
+      "group": "炎症标志物",
+      "unit": "ng/mL",
+      "aliases": [
+        "降钙素原",
+        "降钙素原(PCT)",
+        "PCT"
+      ]
+    },
+    {
+      "code": "ESR",
+      "name": "红细胞沉降率",
+      "group": "炎症标志物",
+      "unit": "mm/h",
+      "aliases": [
+        "红细胞沉降率",
+        "血沉",
+        "血沉(ESR)",
+        "ESR"
+      ]
+    },
+    {
+      "code": "SAA",
+      "name": "血清淀粉样蛋白A",
+      "group": "炎症标志物",
+      "unit": "mg/L",
+      "aliases": [
+        "血清淀粉样蛋白A",
+        "血清淀粉样蛋白A(SAA)",
+        "SAA"
+      ]
+    },
+    {
+      "code": "IL6",
+      "name": "白细胞介素6",
+      "group": "炎症标志物",
+      "unit": "pg/mL",
+      "aliases": [
+        "白细胞介素6",
+        "白细胞介素-6",
+        "白介素6",
+        "白介素-6",
+        "IL-6",
+        "IL6"
+      ]
+    },
+    {
+      "code": "FER",
+      "name": "铁蛋白",
+      "group": "铁代谢",
+      "unit": "ng/mL",
+      "aliases": [
+        "铁蛋白",
+        "铁蛋白(Fer)",
+        "Fer",
+        "FER",
+        "Ferritin",
+        "血清铁蛋白"
+      ]
+    },
+    {
+      "code": "FE",
+      "name": "血清铁",
+      "group": "铁代谢",
+      "unit": "µmol/L",
+      "aliases": [
+        "血清铁",
+        "血清铁(Fe)",
+        "Fe",
+        "FE",
+        "SI"
+      ]
+    },
+    {
+      "code": "TIBC",
+      "name": "总铁结合力",
+      "group": "铁代谢",
+      "unit": "µmol/L",
+      "aliases": [
+        "总铁结合力",
+        "TIBC",
+        "UIBC"
+      ]
+    },
+    {
+      "code": "WBC",
+      "name": "白细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "白细胞",
+        "白细胞计数",
+        "白细胞(WBC)",
+        "WBC",
+        "WBC计数"
+      ]
+    },
+    {
+      "code": "RBC",
+      "name": "红细胞计数",
+      "group": "血常规",
+      "unit": "×10^12/L",
+      "aliases": [
+        "红细胞",
+        "红细胞计数",
+        "红细胞(RBC)",
+        "RBC"
+      ]
+    },
+    {
+      "code": "HGB",
+      "name": "血红蛋白",
+      "group": "血常规",
+      "unit": "g/L",
+      "aliases": [
+        "血红蛋白",
+        "血红蛋白(HGB)",
+        "血红蛋白(Hb)",
+        "HGB",
+        "Hb",
+        "HGB浓度"
+      ]
+    },
+    {
+      "code": "HCT",
+      "name": "红细胞压积",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "红细胞压积",
+        "红细胞比容",
+        "血红蛋白压积",
+        "HCT"
+      ]
+    },
+    {
+      "code": "MCV",
+      "name": "平均红细胞体积",
+      "group": "血常规",
+      "unit": "fL",
+      "aliases": [
+        "平均红细胞体积",
+        "MCV"
+      ]
+    },
+    {
+      "code": "MCH",
+      "name": "平均红细胞血红蛋白量",
+      "group": "血常规",
+      "unit": "pg",
+      "aliases": [
+        "平均红细胞血红蛋白量",
+        "平均红细胞血红蛋白含量",
+        "MCH"
+      ]
+    },
+    {
+      "code": "MCHC",
+      "name": "平均红细胞血红蛋白浓度",
+      "group": "血常规",
+      "unit": "g/L",
+      "aliases": [
+        "平均红细胞血红蛋白浓度",
+        "MCHC"
+      ]
+    },
+    {
+      "code": "RDW",
+      "name": "红细胞分布宽度",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "红细胞分布宽度",
+        "红细胞分布宽度(CV)",
+        "红细胞分布宽度(SD)",
+        "RDW",
+        "RDW-CV",
+        "RDW-SD"
+      ]
+    },
+    {
+      "code": "PLAT",
+      "name": "血小板计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "血小板",
+        "血小板计数",
+        "血小板(PLT)",
+        "PLT",
+        "PLAT"
+      ]
+    },
+    {
+      "code": "MPV",
+      "name": "平均血小板体积",
+      "group": "血常规",
+      "unit": "fL",
+      "aliases": [
+        "平均血小板体积",
+        "MPV"
+      ]
+    },
+    {
+      "code": "NEUT",
+      "name": "中性粒细胞百分比",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "中性粒细胞百分比",
+        "中性粒细胞比率",
+        "中性粒细胞",
+        "NEUT%",
+        "NEU%",
+        "N%",
+        "NEUT"
+      ]
+    },
+    {
+      "code": "LYMPH",
+      "name": "淋巴细胞百分比",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "淋巴细胞百分比",
+        "淋巴细胞比率",
+        "淋巴细胞",
+        "LYM%",
+        "LYMPH%",
+        "LY%",
+        "LYMPH"
+      ]
+    },
+    {
+      "code": "MONO",
+      "name": "单核细胞百分比",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "单核细胞百分比",
+        "单核细胞比率",
+        "单核细胞",
+        "MONO%",
+        "MO%",
+        "MONO"
+      ]
+    },
+    {
+      "code": "EO",
+      "name": "嗜酸性粒细胞百分比",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "嗜酸性粒细胞百分比",
+        "嗜酸性粒细胞比率",
+        "嗜酸性粒细胞",
+        "EO%",
+        "EOS%"
+      ]
+    },
+    {
+      "code": "BASO",
+      "name": "嗜碱性粒细胞百分比",
+      "group": "血常规",
+      "unit": "%",
+      "aliases": [
+        "嗜碱性粒细胞百分比",
+        "嗜碱性粒细胞比率",
+        "嗜碱性粒细胞",
+        "BASO%",
+        "BA%"
+      ]
+    },
+    {
+      "code": "NEUTAC",
+      "name": "中性粒细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "中性粒细胞计数",
+        "中性粒细胞绝对值",
+        "中性粒细胞绝对计数",
+        "NEUT#",
+        "NEU#",
+        "N#",
+        "NEUTAC"
+      ]
+    },
+    {
+      "code": "LYMPHAC",
+      "name": "淋巴细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "淋巴细胞计数",
+        "淋巴细胞绝对值",
+        "LYM#",
+        "LYMPH#",
+        "LY#",
+        "LYMPHAC"
+      ]
+    },
+    {
+      "code": "MONOAC",
+      "name": "单核细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "单核细胞计数",
+        "单核细胞绝对值",
+        "MONO#",
+        "MO#",
+        "MONOAC"
+      ]
+    },
+    {
+      "code": "EOAC",
+      "name": "嗜酸性粒细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "嗜酸性粒细胞计数",
+        "嗜酸性粒细胞绝对值",
+        "EO#",
+        "EOS#",
+        "EOAC"
+      ]
+    },
+    {
+      "code": "BASOAC",
+      "name": "嗜碱性粒细胞计数",
+      "group": "血常规",
+      "unit": "×10^9/L",
+      "aliases": [
+        "嗜碱性粒细胞计数",
+        "嗜碱性粒细胞绝对值",
+        "BASO#",
+        "BA#",
+        "BASOAC"
+      ]
+    },
+    {
+      "code": "PT",
+      "name": "凝血酶原时间",
+      "group": "凝血功能",
+      "unit": "s",
+      "aliases": [
+        "凝血酶原时间",
+        "凝血酶原时间(PT)",
+        "PT"
+      ]
+    },
+    {
+      "code": "APTT",
+      "name": "活化部分凝血活酶时间",
+      "group": "凝血功能",
+      "unit": "s",
+      "aliases": [
+        "活化部分凝血活酶时间",
+        "部分凝血活酶时间",
+        "活化部分凝血酶时间",
+        "APTT",
+        "APTT(活化部分凝血活酶时间)"
+      ]
+    },
+    {
+      "code": "INR",
+      "name": "国际标准化比值",
+      "group": "凝血功能",
+      "unit": "",
+      "aliases": [
+        "国际标准化比值",
+        "国际标准化比率",
+        "INR",
+        "PT-INR"
+      ]
+    },
+    {
+      "code": "FIB",
+      "name": "纤维蛋白原",
+      "group": "凝血功能",
+      "unit": "g/L",
+      "aliases": [
+        "纤维蛋白原",
+        "纤维蛋白原(FIB)",
+        "FIB",
+        "FIBG",
+        "FBG"
+      ]
+    },
+    {
+      "code": "TT",
+      "name": "凝血酶时间",
+      "group": "凝血功能",
+      "unit": "s",
+      "aliases": [
+        "凝血酶时间",
+        "凝血酶时间(TT)",
+        "TT"
+      ]
+    },
+    {
+      "code": "DDIMER",
+      "name": "D-二聚体",
+      "group": "凝血功能",
+      "unit": "mg/L",
+      "aliases": [
+        "D-二聚体",
+        "D二聚体",
+        "D-Dimer",
+        "DD",
+        "DDIMER",
+        "D-D"
+      ]
+    },
+    {
+      "code": "FDP",
+      "name": "纤维蛋白(原)降解产物",
+      "group": "凝血功能",
+      "unit": "mg/L",
+      "aliases": [
+        "纤维蛋白降解产物",
+        "纤维蛋白(原)降解产物",
+        "FDP"
+      ]
+    },
+    {
+      "code": "HBSAG",
+      "name": "乙型肝炎病毒表面抗原",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "乙型肝炎病毒表面抗原",
+        "乙肝表面抗原",
+        "乙肝表面抗原(HBsAg)",
+        "HBsAg",
+        "HBSAG",
+        "HBs-Ag"
+      ]
+    },
+    {
+      "code": "HBSAB",
+      "name": "乙型肝炎病毒表面抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "乙型肝炎病毒表面抗体",
+        "乙肝表面抗体",
+        "乙肝表面抗体(HBsAb)",
+        "HBsAb",
+        "HBSAB",
+        "anti-HBs",
+        "Anti-HBs"
+      ]
+    },
+    {
+      "code": "HBEAG",
+      "name": "乙型肝炎病毒e抗原",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "乙型肝炎病毒e抗原",
+        "乙肝e抗原",
+        "HBeAg",
+        "HBEAG"
+      ]
+    },
+    {
+      "code": "HBEAB",
+      "name": "乙型肝炎病毒e抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "乙型肝炎病毒e抗体",
+        "乙肝e抗体",
+        "HBeAb",
+        "HBEAB",
+        "anti-HBe",
+        "Anti-HBe"
+      ]
+    },
+    {
+      "code": "HBCAB",
+      "name": "乙型肝炎病毒核心抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "乙型肝炎病毒核心抗体",
+        "乙肝核心抗体",
+        "HBcAb",
+        "HBCAB",
+        "anti-HBc",
+        "Anti-HBc"
+      ]
+    },
+    {
+      "code": "HCVAB",
+      "name": "丙型肝炎病毒抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "丙型肝炎病毒抗体",
+        "丙肝抗体",
+        "丙型肝炎抗体",
+        "Anti-HCV",
+        "anti-HCV",
+        "HCV-Ab",
+        "HCVAB",
+        "HCV抗体"
+      ]
+    },
+    {
+      "code": "HIVAB",
+      "name": "人类免疫缺陷病毒抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "人类免疫缺陷病毒抗体",
+        "艾滋病抗体",
+        "HIV抗体",
+        "Anti-HIV",
+        "anti-HIV",
+        "HIV-Ab",
+        "HIVAB",
+        "HIV感染标志物"
+      ]
+    },
+    {
+      "code": "TPHA",
+      "name": "梅毒螺旋体抗体",
+      "group": "感染筛查",
+      "unit": "",
+      "aliases": [
+        "梅毒螺旋体抗体",
+        "梅毒抗体",
+        "梅毒螺旋体特异抗体",
+        "TP-Ab",
+        "TPPA",
+        "TPHA",
+        "Anti-TP",
+        "梅毒螺旋体明胶凝集试验"
+      ]
+    },
+    {
+      "code": "TSH",
+      "name": "促甲状腺激素",
+      "group": "甲状腺功能",
+      "unit": "mIU/L",
+      "aliases": [
+        "促甲状腺激素",
+        "促甲状腺素",
+        "TSH"
+      ]
+    },
+    {
+      "code": "T3",
+      "name": "总三碘甲状腺原氨酸",
+      "group": "甲状腺功能",
+      "unit": "nmol/L",
+      "aliases": [
+        "总三碘甲状腺原氨酸",
+        "三碘甲状腺原氨酸",
+        "总T3",
+        "TT3",
+        "T3"
+      ]
+    },
+    {
+      "code": "T4",
+      "name": "总甲状腺素",
+      "group": "甲状腺功能",
+      "unit": "nmol/L",
+      "aliases": [
+        "总甲状腺素",
+        "甲状腺素",
+        "总T4",
+        "TT4",
+        "T4"
+      ]
+    },
+    {
+      "code": "FT3",
+      "name": "游离三碘甲状腺原氨酸",
+      "group": "甲状腺功能",
+      "unit": "pmol/L",
+      "aliases": [
+        "游离三碘甲状腺原氨酸",
+        "游离T3",
+        "FT3",
+        "Free T3"
+      ]
+    },
+    {
+      "code": "FT4",
+      "name": "游离甲状腺素",
+      "group": "甲状腺功能",
+      "unit": "pmol/L",
+      "aliases": [
+        "游离甲状腺素",
+        "游离T4",
+        "FT4",
+        "Free T4"
+      ]
+    },
+    {
+      "code": "AMY",
+      "name": "淀粉酶",
+      "group": "胰酶",
+      "unit": "U/L",
+      "aliases": [
+        "淀粉酶",
+        "α-淀粉酶",
+        "血清淀粉酶",
+        "AMY",
+        "AMS"
+      ]
+    },
+    {
+      "code": "LIPS",
+      "name": "脂肪酶",
+      "group": "胰酶",
+      "unit": "U/L",
+      "aliases": [
+        "脂肪酶",
+        "血清脂肪酶",
+        "LIPS",
+        "Lipase"
+      ]
+    },
+    {
+      "code": "TPOAB",
+      "name": "甲状腺过氧化物酶抗体",
+      "group": "甲状腺功能",
+      "unit": "U/mL",
+      "aliases": [
+        "甲状腺过氧化物酶抗体",
+        "抗甲状腺过氧化物酶抗体",
+        "TPO-Ab",
+        "TPOAb",
+        "A-TPO",
+        "TPOAB"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<!-- ============ 第 3 页：待归属文档（每行输入筛选号 + 指定）============ -->
+<div class="card wide">
+  <h2>待归属文档</h2>
+  <form class="preview-form" hx-get="/api/docs/unassigned" hx-target="#unassigned-list" hx-swap="innerHTML">
+    <input type="text" name="projectCode" placeholder="项目编号" required>
+    <button type="submit">查看</button>
+  </form>
+  <p class="hint">已识别出内容但没有受试者筛选号的文档。打开页图核对患者姓名/住院号，对照中心筛选号日志或 EDC 受试者列表后填写筛选号（输入框有 EDC 受试者提示），点「指定」后该文档下所有记录行自动回填。</p>
+  <div id="unassigned-list"></div>
+  <div id="assign-status" class="result"></div>
+</div>

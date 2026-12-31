@@ -1,0 +1,95 @@
+{
+  "_comment": "Excel 导出规则约束（列映射配置化）：用户调整 Excel 只改此文件，不改代码。columns: [SQL字段, 列头名]",
+  "inventory": {
+    "sheetName": "药物库存表",
+    "columns": [
+      ["id", "序号"],
+      ["kit_number", "药物编号"],
+      ["drug_name", "药物名称"],
+      ["batch_no", "药物批号"],
+      ["receipt_datetime", "药物接收日期时间"],
+      ["expiry_datetime", "药物有效日期时间"],
+      ["randomization_datetime", "药物随机日期时间"],
+      ["dispense_datetime", "药物发放日期时间"],
+      ["return_sponsor_datetime", "药物回收申办方日期时间"]
+    ],
+    "systemColumns": [
+      ["visit", ""],
+      ["notes", "备注"]
+    ]
+  },
+  "dispense": {
+    "sheetName": "药物发放记录表",
+    "columns": [
+      ["id", "序号"],
+      ["subject_screen_no", "受试者筛选号"],
+      ["drug_name", "药物名称"],
+      ["batch_no", "药物批号"],
+      ["injection_start_datetime", "注射开始日期时间"],
+      ["injection_end_datetime", "注射结束日期时间"],
+      ["injection_site", "注射部位"],
+      ["has_empty_box", "药物空盒"],
+      ["visit", "访视周期"]
+    ],
+    "systemColumns": [
+      ["kit_number", "药物编号(系统)"],
+      ["notes", "备注"]
+    ]
+  },
+  "boxes": {
+    "sheetName": "空盒识别结果",
+    "columns": [
+      ["id", "序号"],
+      ["page_no", "页码"],
+      ["box_no", "页内盒序"],
+      ["kit_number", "药物编号"],
+      ["batch", "药物批号"],
+      ["status", "状态"],
+      ["confidence", "置信度"]
+    ],
+    "systemColumns": [
+      ["document_id", "扫描件ID"]
+    ]
+  },
+  "diffsKit": {
+    "sheetName": "差异报告",
+    "columns": [
+      ["rule_id", "规则"],
+      ["severity", "严重级"],
+      ["kit_number", "药物编号"],
+      ["drug_name", "药物名称"],
+      ["batch_no", "药物批号"],
+      ["subject_screen_no", "受试者筛选号"],
+      ["visit", "访视"],
+      ["title", "差异说明"]
+    ],
+    "systemColumns": [["detail_json", "证据明细"]]
+  },
+  "diffsBatch": {
+    "sheetName": "批次守恒差异",
+    "columns": [
+      ["rule_id", "规则"],
+      ["severity", "严重级"],
+      ["drug_name", "药物名称"],
+      ["batch_no", "药物批号"],
+      ["recv_qty", "Σ收货"],
+      ["dispense_qty", "Σ发放"],
+      ["return_qty", "Σ退回"],
+      ["stock_calc", "在库计算值"],
+      ["title", "差异说明"]
+    ],
+    "systemColumns": [["detail_json", "证据明细"]]
+  },
+  "ledger": {
+    "sheetName": "批号账本",
+    "columns": [
+      ["drug_name", "药物名称"],
+      ["batch_no", "药物批号"],
+      ["recv_qty", "Σ收货"],
+      ["dispense_qty", "Σ发放"],
+      ["return_qty", "Σ退回"],
+      ["stock_calc", "在库(计算)"]
+    ],
+    "systemColumns": [["cutoff_date", "统计截止日期"]]
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRA-AI-Assistant 药物核对</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/vendor/htmx.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>CRA-AI-Assistant</h1>
+    <div id="coverage" class="coverage"
+         hx-get="/api/coverage" hx-trigger="load, every 30s" hx-swap="innerHTML"></div>
+  </header>
+
+  <div class="app">
+    <!-- ============ 左侧菜单（el-menu 风格，纯 CSS）============ -->
+    <nav class="side-menu" id="side-menu">
+      <a class="menu-item active" data-page="home">核对工作台</a>
+      <a class="menu-item" data-page="docs">资料目录</a>
+      <a class="menu-item" data-page="unassigned">待归属文档<span id="unassigned-badge" class="menu-badge" hx-get="/api/docs/unassigned-count" hx-trigger="load, every 30s, subject-assigned from:body" hx-swap="innerHTML"></span></a>
+    </nav>
+
+    <!-- ============ 右侧：当前页内容（htmx 换片段）============ -->
+    <main id="page-content" class="page-content">
+      <%- include('partials/home', { aiConfig, docTypes }) %>
+    </main>
+  </div>
+
+  <script>
+    // 菜单切换：取片段换内容，高亮当前项
+    (function () {
+      var menu = document.getElementById('side-menu');
+      var content = document.getElementById('page-content');
+      menu.addEventListener('click', function (e) {
+        var item = e.target.closest('.menu-item');
+        if (!item) return;
+        e.preventDefault();
+        menu.querySelectorAll('.menu-item').forEach(function (el) { el.classList.remove('active'); });
+        item.classList.add('active');
+        content.innerHTML = '<p class="hint">加载中…</p>';
+        fetch('/page/' + item.dataset.page).then(function (r) { return r.text(); }).then(function (html) {
+          content.innerHTML = html;
+          if (window.htmx) htmx.process(content);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!-- ============ 第 1 页：核对工作台（原首页）============ -->
+<div class="layout">
+  <!-- 左大框：操作区 -->
+  <section class="left-panel">
+
+    <!-- ① AI API 配置 -->
+    <div class="card">
+      <h2>① AI API 配置</h2>
+      <form hx-post="/api/ai-config" hx-target="#ai-config-result" hx-swap="innerHTML">
+        <label>API 地址<input type="text" name="baseUrl" id="ai-baseurl" placeholder="留空使用官方默认"></label>
+        <label>API Key<input type="password" name="apiKey" id="ai-key" placeholder="<%= aiConfig.hasKey ? '已保存（' + aiConfig.keyMasked + '），留空沿用' : '必填' %>"></label>
+        <label>模型<input type="text" name="model" id="ai-model" value="<%= aiConfig.model %>" placeholder="如 claude-sonnet-4-6"></label>
+        <button type="submit">保存并测试连通</button>
+      </form>
+      <div id="ai-config-result" class="result"></div>
+      <p class="hint">Anthropic 官方：地址留空，模型如 claude-sonnet-4-6。智谱 Coding Plan：地址 <code>https://open.bigmodel.cn/api/anthropic</code>，Key 用<b>编程套餐专用 Key</b>，模型如 <code>glm-5.4</code>（看图走智谱视觉兜底）。</p>
+    </div>
+
+    <!-- ② 系统数据提取 -->
+    <div class="card">
+      <h2>② 系统数据提取</h2>
+      <form id="extract-form" hx-post="/api/extract/system" hx-target="#job-slot" hx-swap="innerHTML">
+        <label>项目编号<input type="text" name="projectCode" required placeholder="如 AK112-312"></label>
+        <label>系统
+          <select name="system" id="system-select">
+            <option value="irt_inventory">IRT-IRTONE</option>
+            <option value="edc_dispense">EDC-太美</option>
+          </select>
+        </label>
+        <label>账号<input type="text" name="account" required autocomplete="off"></label>
+        <label>密码<input type="password" name="password" required autocomplete="new-password"></label>
+        <label class="checkbox-label"><input type="checkbox" name="remember" value="1">记住账号密码（本机加密保存）</label>
+        <button type="submit">提取数据</button>
+      </form>
+      <p class="hint">说明：只查询该项目；重复提取幂等更新。数据提取后核对可直接离线进行。</p>
+    </div>
+
+    <!-- ③ 文档识别（用户不选类型，AI 逐页判定） -->
+    <div class="card">
+      <h2>③ 文档识别</h2>
+      <form hx-post="/api/extract/doc" hx-target="#job-slot" hx-swap="innerHTML"
+            hx-encoding="multipart/form-data">
+        <label>项目编号<input type="text" name="projectCode" required placeholder="如 AK112-312"></label>
+        <label>文件（PDF / JPG / PNG）<input type="file" name="files" accept=".pdf,.jpg,.jpeg,.png" required multiple></label>
+        <label>拍摄日期<input type="date" name="photoDate"></label>
+        <button type="submit">提取数据</button>
+      </form>
+      <p class="hint">自动判断每页类型：<%= docTypes.map((d) => d.label).join(' / ') %>；其他类型在日志里提示"无法识别图片类型"。
+        支持 PDF（可多页混合）与手机照片（iPhone HEIC 请先导出 JPG）；重复文件自动跳过。
+        <b>文件名请按「筛选号_说明.pdf」命名</b>（如 <code>10101_化验单.pdf</code>），整份自动归属该受试者；否则到「待归属文档」页手工指定。
+        识别规则在项目根 <code>prompts/</code> 目录，改完重新上传即生效。</p>
+    </div>
+  </section>
+
+  <!-- 右大框：结果区 -->
+  <section class="right-panel">
+    <div class="card wide">
+      <h2>任务进度 / 日志</h2>
+      <div id="job-slot"><p class="hint">暂无任务。左侧操作后此处显示进度。</p></div>
+    </div>
+
+    <div class="card wide">
+      <h2>数据预览</h2>
+      <form class="preview-form" hx-get="/api/preview" hx-target="#preview-table" hx-swap="innerHTML">
+        <input type="text" name="projectCode" placeholder="项目编号" required>
+        <select name="table">
+          <option value="inventory">药物库存表</option>
+          <option value="dispense">药物发放记录表</option>
+          <% for (const d of docTypes) { %>
+          <option value="<%= d.code === 'empty_box' ? 'boxes' : d.code %>"><%= d.label %></option>
+          <% if (d.code === 'lab_report') { %><option value="lab_unmapped">化验单·未映射项目</option><% } %>
+          <% } %>
+          <option value="events">事件流</option>
+        </select>
+        <button type="submit">查看</button>
+        <a class="export-link" id="export-table-link" href="#">导出Excel</a>
+      </form>
+      <div id="preview-table"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>逻辑核对差异报告</h2>
+      <form class="reconcile-form" hx-post="/api/reconcile" hx-target="#job-slot" hx-swap="innerHTML">
+        <input type="text" name="projectCode" placeholder="项目编号" required>
+        <label>统计截止日期<input type="date" name="cutoffDate"></label>
+        <button type="submit">运行核对</button>
+      </form>
+      <p class="hint">核对只读数据库，不登录 IRT/EDC。截止日期超出数据覆盖时将提示补扫；留空=截至最新。</p>
+      <div id="report-slot"
+           hx-get="/api/report" hx-trigger="every 10s"
+           hx-include="find input[name=projectCode]"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // 数据预览表导出链接联动
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form.classList && form.classList.contains('preview-form')) {
+      var code = form.querySelector('[name=projectCode]').value.trim();
+      var table = form.querySelector('[name=table]').value;
+      var link = document.getElementById('export-table-link');
+      if (table === 'inventory' || table === 'dispense' || table === 'boxes') {
+        link.href = '/api/projects/' + encodeURIComponent(code) + '/export/' + table;
+        link.style.display = 'inline';
+      } else {
+        link.style.display = 'none';
+      }
+    }
+  });
+</script>

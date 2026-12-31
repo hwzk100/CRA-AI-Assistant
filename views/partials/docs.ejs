@@ -1,0 +1,10 @@
+<!-- ============ 第 2 页：资料目录（项目 → 文档 → 页，缩进树）============ -->
+<div class="card wide">
+  <h2>资料目录</h2>
+  <form class="preview-form" hx-get="/api/docs/tree" hx-target="#docs-tree" hx-swap="innerHTML">
+    <input type="text" name="projectCode" placeholder="项目编号" required>
+    <button type="submit">查看目录</button>
+  </form>
+  <p class="hint">点文档名展开页列表。文件名按「筛选号_说明」命名的自动归属受试者；未归属的文档在标题行可直接指定。点缩略图/原图新窗口打开页图。</p>
+  <div id="docs-tree"></div>
+</div>
